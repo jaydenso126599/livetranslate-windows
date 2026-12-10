@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install pyinstaller websockets numpy
+        run: pip install pyinstaller websockets numpy cryptography
       - name: Download yt-dlp and ffmpeg
         shell: pwsh
         run: |
