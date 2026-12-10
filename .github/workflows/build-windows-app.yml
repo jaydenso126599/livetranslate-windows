@@ -33,7 +33,14 @@ jobs:
           Copy-Item ffmpeg.exe pkg/
           Copy-Item 使用說明.txt pkg/
           Compress-Archive pkg/* LiveTranslate-Windows.zip
+      - name: Build installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
       - uses: actions/upload-artifact@v4
         with:
           name: LiveTranslate-Windows
-          path: LiveTranslate-Windows.zip
+          path: |
+            LiveTranslate-Windows.zip
+            LiveTranslate-Setup.exe
