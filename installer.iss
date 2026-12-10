@@ -12,9 +12,6 @@ SetupIconFile=app.ico
 UninstallDisplayIcon={app}\LiveTranslate.exe
 PrivilegesRequired=lowest
 
-[Languages]
-Name: "chinesetraditional"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
-
 [Tasks]
 Name: "desktopicon"; Description: "喺桌面整捷徑"; GroupDescription: "額外捷徑："
 
