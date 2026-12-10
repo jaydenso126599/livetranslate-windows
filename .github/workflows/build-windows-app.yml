@@ -1,0 +1,39 @@
+name: Build Windows app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install pyinstaller websockets numpy
+      - name: Download yt-dlp and ffmpeg
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe -OutFile yt-dlp.exe
+          Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_pkg
+          Copy-Item (Get-ChildItem ffmpeg_pkg -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName ffmpeg.exe
+      - name: Build exe
+        shell: pwsh
+        run: |
+          pyinstaller --onefile --name LiveTranslate --icon app.ico --add-data "backend/glossary.json;." --paths backend backend/server.py
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force pkg | Out-Null
+          Copy-Item dist/LiveTranslate.exe pkg/
+          Copy-Item yt-dlp.exe pkg/
+          Copy-Item ffmpeg.exe pkg/
+          Copy-Item 使用說明.txt pkg/
+          Compress-Archive pkg/* LiveTranslate-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveTranslate-Windows
+          path: LiveTranslate-Windows.zip
