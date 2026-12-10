@@ -1,0 +1,10 @@
+LiveTranslate 電腦版使用說明
+
+1. 解壓縮成個資料夾，唔好淨係拎個 exe 出嚟（yt-dlp.exe 同 ffmpeg.exe 要同佢放埋一齊）。
+2. 第一次開 LiveTranslate.exe，佢會喺旁邊整一個 .env 檔案。
+3. 用記事本開 .env，將 AssemblyAI 同 DeepL 兩個 key 填入去，儲存。
+4. 再開 LiveTranslate.exe，瀏覽器會自動開翻譯頁面。
+5. 貼 YouTube 直播 link，撳「開始翻譯」就得。
+6. 睇完閂咗個黑色視窗就停，唔閂會繼續計 AssemblyAI 時間。
+
+手機/iPad 同一個 Wi-Fi 都用到：黑窗會顯示一個 http://192.168.x.x:8000 地址，喺手機瀏覽器開，再「加入主畫面」。
